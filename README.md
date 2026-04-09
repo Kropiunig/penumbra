@@ -41,12 +41,60 @@ The unresolved residue is re-encoded as a *new* smart intent and fed back to the
 
 ---
 
-## Planned Deliverables
+## Repository Layout
 
-- `penumbra-core/` — Oracle, Chorus, Crucible, Ouroboros as composable Python modules
-- `harness/` — pluggable adapter for arbitrary research domains
-- `demo/` — live unfolding of a single smart intent into a frontier of unknown unknowns, visualized as an expanding penumbra graph
-- Benchmark: *coverage of latent hypothesis space* vs. monolithic baselines
+```
+penumbra/
+  intent.py        # Oracle  — crystallizes intent into a latent objective manifold
+  agents.py        # Chorus  — heterogeneous temperaments (Skeptic, Generator,
+                   #           Falsifier, Analogist, Cartographer, Devil)
+  chorus.py        # Chorus orchestration (parallel, isolated within a round)
+  dissensus.py     # Penumbra layer — mines productive disagreement,
+                   #                  blindspot frontier, orphan questions
+  crucible.py     # Byzantine-tolerant consensus distillation that *preserves*
+                   # its own dissensus residue
+  ouroboros.py    # Recursive re-intent loop + frontier-exhaustion termination
+  core.py          # Top-level Penumbra orchestrator
+  llm.py           # Backend abstraction (Anthropic + offline MockBackend)
+  cli.py           # `penumbra "your intent"` CLI
+examples/run_demo.py
+tests/test_smoke.py
+```
+
+## Quickstart
+
+```bash
+pip install -e .
+
+# Offline (mock backend, deterministic) — works without any API key
+python examples/run_demo.py
+
+# With Claude
+export ANTHROPIC_API_KEY=sk-ant-...
+penumbra "Find the regime in which our automated-research agents stop improving."
+```
+
+## Design Notes
+
+- **Diversity is the only mechanism for unknown-unknown discovery.** The
+  six default temperaments are chosen to span epistemic *moves*
+  (skepticism, generation, falsification, analogy, cartography, reframing),
+  not to maximize average answer quality.
+- **Dissensus is signal, not noise.** The `DissensusMiner` weighs lexical
+  divergence by *minimum* agent confidence: two confused agents
+  disagreeing is noise; two confident agents disagreeing is signal.
+- **Every consensus carries its shadow.** The `Crucible` is Byzantine-
+  tolerant but never discards the residue — it tags every conclusion with
+  the disagreement that survived aggregation.
+- **Termination is exhaustion of productive surprise**, not convergence.
+  The `Ouroboros` halts when blindspot novelty stays low for `patience`
+  cycles, not when the chorus agrees.
+
+## Tests
+
+```bash
+pytest tests/
+```
 
 ---
 
